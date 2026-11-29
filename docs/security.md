@@ -1,164 +1,25 @@
-# Security
+# Authentication and security
 
-This document summarises every security hardening measure applied to the project.
+## Dashboard sign-in
 
----
+The [login page](../museum-dashboard/app/login/page.tsx) uses Supabase email and password sign-in and displays a generic failure message. The [browser client](../museum-dashboard/lib/supabaseClient.ts) synchronizes the session to a [browser-readable cookie](../museum-dashboard/lib/authCookie.ts) with `SameSite=Lax` and `Secure` over HTTPS. Sign-out clears the cookie after Supabase sign-out succeeds.
 
-## HTTP Security Headers
+The [Next.js proxy](../museum-dashboard/proxy.ts) checks the access token with Supabase on requests to `/dashboard/:path*`. [ProtectedRoute](../museum-dashboard/app/dashboard/components/ProtectedRoute.tsx) performs a client-side check inside the dashboard. Both checks establish a signed-in user. The dashboard performs database and storage operations from the browser, so authorization depends on Supabase grants and policies. The application has no staff role check or MFA challenge flow.
 
-Applied via `async headers()` in both `next.config.js` files. Every route (`"/(.*)"`) receives:
+## Supabase access to verify
 
-| Header                      | Value                                                          | Purpose                    |
-| --------------------------- | -------------------------------------------------------------- | -------------------------- |
-| `Content-Security-Policy`   | (see below)                                                    | Restricts resource origins |
-| `X-Content-Type-Options`    | `nosniff`                                                      | Prevents MIME sniffing     |
-| `X-Frame-Options`           | `DENY`                                                         | Blocks clickjacking        |
-| `X-XSS-Protection`          | `1; mode=block`                                                | Legacy XSS filter          |
-| `Referrer-Policy`           | `strict-origin-when-cross-origin`                              | Controls referrer leakage  |
-| `Strict-Transport-Security` | `max-age=63072000; includeSubDomains; preload`                 | Forces HTTPS for 2 years   |
-| `Permissions-Policy`        | `camera=(), microphone=(), geolocation=(), interest-cohort=()` | Disables browser features  |
+Hosted policies and Auth settings are managed in Supabase. Check the following in the target environment before relying on draft privacy or staff-only access.
 
-`poweredByHeader: false` removes the `X-Powered-By: Next.js` header in both configs.
+| Area | Expected access |
+| --- | --- |
+| `exhibits` and `workshops` | Enable row-level security. Anonymous reads should return published rows only, including through the Supabase Data API. Staff need draft reads and the supported writes |
+| Table grants and policies | Verify access as a signed-out client, a staff account, and any non-staff authenticated role the project supports. Restrict writes and draft reads to staff if the project permits any other sign-in |
+| `exhibit-images` | Public delivery for referenced images. Limit object writes and deletes to authorized staff and to this bucket |
+| Supabase Auth | Restrict account provisioning to authorized staff. Verify sign-up, password, session, and MFA settings directly with the project administrator |
 
-### CSP Directives (Public Site)
+The public website's `published = true` queries control what the website returns. Row-level security controls what callers using the browser-safe key can read directly. A public image remains accessible independently of its exhibit or workshop's publication status. Use [Supabase Data API security](https://supabase.com/docs/guides/api/securing-your-api) and [Storage access control](https://supabase.com/docs/guides/storage/security/access-control) when checking the target project.
 
-```
-default-src 'self'
-script-src 'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com https://cdn.vercel-insights.com
-style-src 'self' 'unsafe-inline'
-img-src 'self' data: blob: https://*.supabase.co
-font-src 'self'
-connect-src 'self' https://*.supabase.co wss://*.supabase.co https://va.vercel-scripts.com https://vitals.vercel-insights.com
-frame-ancestors 'none'
-base-uri 'self'
-form-action 'self'
-object-src 'none'
-```
+## Credentials and headers
 
-The dashboard CSP is similar but without the Vercel Analytics domains.
-
----
-
-## Authentication & Access Control
-
-- **No public sign-ups** — `supabase` project has email sign-ups disabled.
-- **Server-side auth enforcement** via `museum-dashboard/proxy.ts` — validates the Supabase session cookie on every `/dashboard/*` request at the edge.
-- **Client-side guard** via `ProtectedRoute` component as a second layer.
-- **Hardened login error** — "Invalid email or password" for all failures; does not distinguish "email not found" vs "wrong password" (prevents user enumeration).
-- **TOTP MFA** enabled on Supabase Auth.
-- **Secure password change** requires re-authentication within 24 h.
-- **Minimum password length:** 12 characters.
-
----
-
-## API Input Validation
-
-All inputs to `GET /api/exhibits` are validated server-side:
-
-| Input    | Validation                                                           |
-| -------- | -------------------------------------------------------------------- |
-| `page`   | Integer, 1 – 10000                                                   |
-| `limit`  | Integer, 1 – 100                                                     |
-| `sort`   | Whitelist: `newest \| oldest \| az \| za`                            |
-| `search` | Trimmed, max 100 chars, special PostgREST chars stripped (`%_\(),.`) |
-
-Returns `400` for invalid params; never exposes internal `error.message` in responses.
-
----
-
-## Form Validation (Dashboard)
-
-Both `UploadForm` and `WorkshopForm` enforce client-side validation before submitting:
-
-| Field            | Constraint                                                |
-| ---------------- | --------------------------------------------------------- |
-| `title`          | Max 255 characters                                        |
-| `description`    | Max 5000 characters                                       |
-| Image file       | MIME type: jpeg / png / webp / gif only                   |
-| Image file       | Max 5 MB                                                  |
-| `<input accept>` | Restricted to specific MIME types (not generic `image/*`) |
-
-MIME type is validated against a `Set` (`ALLOWED_IMAGE_TYPES`) at the JS layer and enforced at the Supabase storage bucket level.
-
----
-
-## Storage Security
-
-### File Naming
-
-Images are stored as `<crypto.randomUUID()>.<ext>`, NOT using the original `file.name`. This prevents:
-
-- Extension spoofing (e.g., `malware.php.jpg`)
-- Guessable storage paths
-
-### Extension Derivation
-
-Extension is derived from the validated MIME type via a hardcoded map:
-
-```ts
-{ "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif" }
-```
-
-### Delete Validation (`deleteImage`)
-
-Before removing a storage object, the URL is checked:
-
-1. Must start with the configured Supabase origin (`NEXT_PUBLIC_SUPABASE_URL`)
-2. Must not contain `..` (prevents path traversal attacks)
-
-### Bucket MIME Restriction
-
-The `exhibit-images` storage bucket has `allowed_mime_types` set to `[image/jpeg, image/png, image/webp, image/gif]` directly in Supabase — server-side enforcement independent of client validation.
-
----
-
-## SVG
-
-`dangerouslyAllowSVG: false` is set in the dashboard `next.config.js` `images` object to prevent SVG-based XSS via `next/image`.
-
----
-
-## Row-Level Security
-
-Both `exhibits` and `workshops` tables have RLS enabled. The `workshops` table uses four granular role-bound policies (`SELECT/INSERT/UPDATE/DELETE` each bound to the correct role), replacing an earlier broken `ALL` policy.
-
-See [database.md](./database.md) for full RLS details.
-
----
-
-## Environment Variables
-
-Both Supabase clients check for the required env vars at module init time:
-
-```ts
-if (!supabaseUrl || !supabaseAnonKey) {
-  throw new Error("Missing Supabase environment variables. ...");
-}
-```
-
-This prevents silent failures with undefined credentials.
-
----
-
-## Public Site Supabase Client
-
-The public-site Supabase client uses a session-less configuration:
-
-```ts
-auth: {
-  persistSession: false,
-  autoRefreshToken: false,
-  detectSessionInUrl: false,
-}
-```
-
-This ensures no auth tokens are stored, refreshed, or read from URLs on the public site.
-
----
-
-## Remaining Advisors (Intentional / Non-actionable)
-
-| Advisor                                                   | Reason                                                  |
-| --------------------------------------------------------- | ------------------------------------------------------- |
-| `rls_policy_always_true` on exhibits INSERT/UPDATE/DELETE | Expected behaviour — only admins have Supabase accounts |
-| `auth_leaked_password_protection`                         | Pro plan only; not available on Free tier               |
+- Configure only the project URL and browser-safe publishable or legacy `anon` key in the app's `NEXT_PUBLIC_` variables. Keep secret and `service_role` keys, personal access tokens, database passwords, and session material out of source, docs, and logs. Keep real values in ignored app-local `.env.local` files or the deployment environment. Commit placeholder templates and leave generated `.next/` builds out of Git. [Supabase key types](https://supabase.com/docs/guides/getting-started/api-keys)
+- Both apps set Content Security Policy, HSTS, frame restrictions, and related headers in their Next.js configs. The dashboard currently allows inline scripts and `unsafe-eval`. The public site allows `unsafe-eval` in development and emits production browser source maps. Treat browser bundles and source maps as public. [Public config](../public-site/next.config.js) · [Dashboard config](../museum-dashboard/next.config.js)

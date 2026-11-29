@@ -1,103 +1,51 @@
-# Setup & Local Development
+# Local setup
 
-## Prerequisites
+Use Node.js 22 or later and pnpm with support for the workspace's `allowBuilds` setting. The [root lockfile](../pnpm-lock.yaml) covers both apps and `shared`.
 
-| Tool    | Version |
-| ------- | ------- |
-| Node.js | ≥ 18    |
-| npm     | ≥ 9     |
+## Install and configure
 
-No other global installs are required.
+Run from the repository root.
 
----
-
-## Environment Variables
-
-Create a `.env.local` file in **both** `public-site/` and `museum-dashboard/`:
-
-```env
-NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon key from Supabase dashboard>
+```sh
+pnpm install --frozen-lockfile
+cp -n public-site/.env.local.example public-site/.env.local
+cp -n museum-dashboard/.env.local.example museum-dashboard/.env.local
 ```
 
-Both packages validate these at boot and throw a descriptive error if missing.
+Fill in each `.env.local` for a configured Supabase project. Use the same project in both apps to see dashboard changes on the corresponding public site.
 
-> **Note:** These are `NEXT_PUBLIC_` variables — they are exposed to the browser. They grant only anon-level access; actual write operations are guarded by Supabase RLS policies.
+| Variable | Value |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | The project's HTTPS API URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | A Supabase publishable key, or the project's legacy `anon` key |
 
----
+The environment variable name stays the same for either key type. These variables can reach the browser. Keep elevated keys, database credentials, and session tokens out of them and out of the repository. Use a staff account provisioned by the Supabase project administrator to sign in to the dashboard. See [Supabase API keys](https://supabase.com/docs/guides/getting-started/api-keys) and [project security](security.md).
 
-## Install Dependencies
+A fresh Supabase project also needs the [database and storage contract](database.md) and [access policies](security.md#supabase-access-to-verify). The repository has no schema migrations or seed data. Use a configured development project for content and permission checks.
 
-Each package manages its own `node_modules`.
+## Run the apps
 
-```bash
-# Install public-site dependencies
-cd public-site
-npm install
+Run each command from the repository root in its own terminal.
 
-# (Optionally) install shared dependencies
-cd ../shared
-npm install
+| Command | URL |
+| --- | --- |
+| `pnpm dev:public` or `pnpm dev` | [Public site on port 3000](http://localhost:3000) |
+| `pnpm dev:dashboard` | [Dashboard sign-in on port 3001](http://localhost:3001/login) |
 
-# Install museum-dashboard dependencies
-cd ../museum-dashboard
-npm install
+## Build and check
+
+```sh
+pnpm -F public-site build
+pnpm -F museum-dashboard build
 ```
 
-The `build` script in each package runs `npm run install:shared` automatically before building.
+The package build scripts call `install:shared` before running `next build --webpack`. The dashboard build also fetches Inter through `next/font/google`. To serve a completed build locally, run `pnpm -F public-site start` or `pnpm -F museum-dashboard start`.
 
----
+Run TypeScript checks after generating Next.js types through a build or dev start.
 
-## Running Locally
-
-### Public site (port 3000)
-
-```bash
-cd public-site
-npm run dev
+```sh
+pnpm -F public-site exec tsc --noEmit
+pnpm -F museum-dashboard exec tsc --noEmit
 ```
 
-Open: http://localhost:3000
-
-### Dashboard (port 3001)
-
-```bash
-cd museum-dashboard
-npm run dev
-```
-
-Open: http://localhost:3001  
-Login: http://localhost:3001/login
-
----
-
-## Building for Production
-
-```bash
-# Public site
-cd public-site
-npm run build
-npm start
-
-# Dashboard
-cd museum-dashboard
-npm run build
-npm start   # runs on port 3001
-```
-
----
-
-## Linting
-
-```bash
-cd public-site && npm run lint
-cd museum-dashboard && npm run lint
-```
-
----
-
-## Project-Specific Notes
-
-- The `museum-dashboard` dev server runs on **port 3001** (via `-p 3001` flag) to avoid conflicting with the public site on 3000.
-- Both `next.config.js` files use `--webpack` flag in dev/build scripts to pin the webpack bundler (Next.js 16 supports Turbopack by default; webpack is required for the shared-folder alias to work).
-- `allowedDevOrigins: ["192.168.1.20"]` is set in `public-site/next.config.js` for LAN testing.
+Both package manifests still use `next lint`, which Next.js 16 removed. The repository has no configured test command. See [Next.js 16 lint migration](https://nextjs.org/docs/app/guides/upgrading/version-16#next-lint-removed) and the [deployment smoke checks](deployment.md#smoke-checks).

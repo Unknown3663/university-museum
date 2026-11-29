@@ -1,29 +1,14 @@
-# University Museum – Documentation Index
+# Museum project documentation
 
-This folder contains the complete documentation for the Tourist Guidance Museum (TGM) monorepo.
+| Guide | What it covers |
+| --- | --- |
+| [Local setup](setup.md) | Install, configure, run, and build both apps from the pnpm workspace |
+| [Architecture](architecture.md) | Routes, data flow, rendering, localization, and image handling |
+| [Public API](api.md) | Exhibit and workshop endpoints, response fields, and caching |
+| [Database and storage](database.md) | The application data contract and how content images are stored |
+| [Authentication and security](security.md) | Dashboard sessions, access control, credential handling, and provider checks |
+| [Deployment](deployment.md) | Vercel project settings and checks after deployment |
+| [Dashboard operator guide](../museum-dashboard/README.md) | Day-to-day content editing and publishing |
+| [Museum glossary](../CONTEXT.md) | Exhibit, workshop, and publication terms used across both apps |
 
-## Contents
-
-
-| File                                 | Description                                                     |
-| ------------------------------------ | --------------------------------------------------------------- |
-| [architecture.md](./architecture.md) | Monorepo structure, package relationships, data flow            |
-| [setup.md](./setup.md)               | Prerequisites, environment variables, local dev setup           |
-| [api.md](./api.md)                   | Public-site API routes, request/response schemas                |
-| [database.md](./database.md)         | Schema diagram, table details, RLS policies, storage            |
-| [auth.md](./auth.md)                 | Dashboard authentication, protected routes, proxy               |
-| [i18n.md](./i18n.md)                 | Internationalization system, adding languages, RTL              |
-| [components.md](./components.md)     | All UI components — props, behaviour, usage                     |
-| [security.md](./security.md)         | Security hardening applied (headers, input validation, storage) |
-| [performance.md](./performance.md)   | Caching strategy, ISR, column projection, animations            |
-| [responsive.md](./responsive.md)     | Breakpoints, mobile-first approach, per-component details       |
-| [deployment.md](./deployment.md)     | Vercel deployment, environment variables, build commands        |
-| [types.md](./types.md)               | Shared TypeScript types reference                               |
-| [changelog.md](./changelog.md)       | Full project history and change log                             |
-
-
----
-
-> **Live URL:** [https://tgm-chi.vercel.app](https://tgm-chi.vercel.app)  
-> **Database platform:** Supabase (`eu-west-1`)
-
+Issue and agent workflows are documented in the [issue tracker](agents/issue-tracker.md), [triage labels](agents/triage-labels.md), and [domain guidance](agents/domain.md). See the [Git history](https://github.com/Unknown3663/university-museum/commits/main/) for historical changes.

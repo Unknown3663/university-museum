@@ -1,120 +1,40 @@
-# API Routes
+# Public API
 
-Both API routes live in `public-site/app/api/` and are served by Next.js Route Handlers (App Router).
-
----
+The public site exposes two JSON endpoints for published content. Both are unauthenticated and read through [the public data module](../public-site/lib/publicData.ts). The [public site architecture](architecture.md#public-site) describes how the pages use these endpoints.
 
 ## GET `/api/exhibits`
 
-**File:** `public-site/app/api/exhibits/route.ts`
+Returns one page of published exhibits. [Route source](../public-site/app/api/exhibits/route.ts)
 
-Returns a paginated, filtered, sorted list of published exhibits.
+| Parameter | Default | Behavior |
+| --- | --- | --- |
+| `search` | Empty | Case-insensitive substring search in base title and description. The data helper trims the term, takes the first 100 characters, and removes selected PostgREST and wildcard characters |
+| `sort` | `newest` | `newest` or `oldest` by creation time, `az` or `za` by base title |
+| `page` | `1` | Accepted parsed range from 1 to 10,000 |
+| `limit` | `6` | Accepted parsed range from 1 to 100 |
 
-### ISR / Caching
+The handler uses integer parsing and falls back to the default for missing, unparseable, or zero values. The supported filters are search and sort.
 
-```
-export const revalidate = 30;  // ISR: revalidate every 30 s
-Cache-Control: public, s-maxage=30, stale-while-revalidate=60
-```
-
-### Query Parameters
-
-| Parameter | Type    | Default  | Constraints                           | Description                                   |
-| --------- | ------- | -------- | ------------------------------------- | --------------------------------------------- |
-| `page`    | integer | `1`      | 1 – 10000                             | Page number                                   |
-| `limit`   | integer | `6`      | 1 – 100                               | Records per page                              |
-| `sort`    | string  | `newest` | `newest` \| `oldest` \| `az` \| `za`  | Sort order                                    |
-| `search`  | string  | —        | max 100 chars; special chars stripped | Full-text search on `title` and `description` |
-
-### Response — Success `200`
-
-```json
-{
-  "exhibits": [
-    {
-      "id": "uuid",
-      "title": "Golden Mask",
-      "description": "...",
-      "title_translations": { "ar-EG": "القناع الذهبي", "de": "..." },
-      "description_translations": { ... },
-      "image_url": "https://...supabase.co/...",
-      "published": true,
-      "created_at": "2025-11-01T10:00:00Z"
-    }
-  ],
-  "pagination": {
-    "total": 42,
-    "page": 1,
-    "limit": 6,
-    "totalPages": 7,
-    "hasMore": true
-  }
-}
+```http
+GET /api/exhibits?search=pottery&sort=az&page=1&limit=6
 ```
 
-### Response — Errors
+A successful response has `exhibits` and `pagination`. Exhibit rows contain `id`, `title`, `description`, `title_translations`, `description_translations`, `image_url`, `published`, and `created_at`. Pagination has `page`, `limit`, `total`, `totalPages` (minimum 1), and `hasMore`.
 
-| Status | Body                                           | Cause                   |
-| ------ | ---------------------------------------------- | ----------------------- |
-| `400`  | `{ "error": "Invalid pagination parameters" }` | page/limit out of range |
-| `400`  | `{ "error": "Invalid sort parameter" }`        | sort not in whitelist   |
-| `500`  | `{ "error": "Failed to fetch exhibits" }`      | Supabase error          |
-| `500`  | `{ "error": "Internal server error" }`         | Unexpected exception    |
-
-### Search Sanitisation
-
-1. Trimmed and truncated to 100 characters.
-2. Characters matching `/[%_\\(),.]/` are stripped to prevent PostgREST filter injection.
-3. If the sanitised string is empty the search filter is skipped.
-
----
+| Status | Body |
+| --- | --- |
+| `400` | `{"error":"Invalid pagination parameters"}` or `{"error":"Invalid sort parameter"}` |
+| `500` | `{"error":"Internal server error"}` |
 
 ## GET `/api/workshops`
 
-**File:** `public-site/app/api/workshops/route.ts`
+Returns `{ "workshops": [...] }` with published workshops sorted by ascending `order`. Each row contains `id`, `title`, `description`, `date`, `order`, `image_url`, `published`, and `created_at`. The handler takes no query parameters. On failure it returns `500` with `{"error":"Internal server error"}`. [Route source](../public-site/app/api/workshops/route.ts)
 
-Returns all published workshops ordered by their `order` field.
+## Caching
 
-### ISR / Caching
+| Endpoint | Next.js data revalidation | Successful response header |
+| --- | --- | --- |
+| `/api/exhibits` | 30 seconds | `public, s-maxage=30, stale-while-revalidate=60` |
+| `/api/workshops` | 60 seconds | `public, s-maxage=60, stale-while-revalidate=120` |
 
-```
-export const revalidate = 60;  // ISR: revalidate every 60 s
-Cache-Control: public, s-maxage=60, stale-while-revalidate=120
-```
-
-### Query Parameters
-
-None. Returns all published workshops in one response.
-
-### Response — Success `200`
-
-```json
-{
-  "workshops": [
-    {
-      "id": "uuid",
-      "title": "Heritage Craft Workshop",
-      "description": "...",
-      "date": "2025-12-10",
-      "order": 1,
-      "image_url": "https://...supabase.co/...",
-      "published": true
-    }
-  ]
-}
-```
-
-### Response — Errors
-
-| Status | Body                                       | Cause                |
-| ------ | ------------------------------------------ | -------------------- |
-| `500`  | `{ "error": "Failed to fetch workshops" }` | Supabase error       |
-| `500`  | `{ "error": "Internal server error" }`     | Unexpected exception |
-
----
-
-## Notes
-
-- Both routes import `supabase` from `public-site/lib/supabaseClient.ts`, which uses a **session-less** client (`persistSession: false`, `autoRefreshToken: false`).
-- Internal `error.message` values are never exposed in API responses; only generic messages are returned.
-- The dashboard does **not** use these API routes — it calls Supabase directly from `museum-dashboard/lib/supabaseClient.ts`.
+Dashboard changes can take time to appear publicly because the data and successful API responses are cached. The exhibit gallery also caches page responses in the browser tab.
