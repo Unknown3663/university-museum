@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import type { Exhibit } from "../../../shared/types";
 import { useLanguage } from "../../../shared/i18n/LanguageContext";
-import { supabaseImageLoader } from "../../lib/supabaseImageLoader";
+import { getSupabaseImageSrc } from "../../lib/supabaseImageSrc";
 
 interface SearchBarProps {
   isOpen: boolean;
@@ -157,12 +157,11 @@ export default function SearchBar({ isOpen, onClose }: SearchBarProps) {
                       <div className="relative w-16 h-16 flex-shrink-0 rounded-lg overflow-hidden bg-gray-100">
                         {exhibit.image_url ? (
                           <Image
-                            loader={supabaseImageLoader}
-                            src={exhibit.image_url}
+                            src={getSupabaseImageSrc(exhibit.image_url)}
+                            unoptimized
                             alt={exhibit.title}
                             width={64}
                             height={64}
-                            sizes="64px"
                             className="h-full w-full object-cover"
                           />
                         ) : (

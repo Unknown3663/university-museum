@@ -51,6 +51,7 @@
     "sortZA": "Z–A",
     "noResults": "No exhibits found",
     "noResultsDescription": "Try adjusting your search or filters",
+    "linkUnavailable": "This exhibit is unavailable. You can still browse the collection below.",
     "loading": "Loading exhibits...",
     "error": "Failed to load exhibits. Please try again.",
     "showing": "Showing {count} {exhibitText}",

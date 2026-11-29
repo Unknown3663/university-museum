@@ -1,5 +1,5 @@
 import ExhibitsClient from "./ExhibitsClient";
-import { getExhibitPage } from "../../lib/publicData";
+import { getExhibitPage, getPublishedExhibit } from "../../lib/publicData";
 import {
   EXHIBITS_PER_PAGE,
   MAX_EXHIBIT_SEARCH_LENGTH,
@@ -35,42 +35,51 @@ export default async function ExhibitsPage({
     : 1;
   const initialSort = ALLOWED_SORTS.has(rawSort) ? rawSort : "newest";
 
-  try {
-    const initialData = await getExhibitPage({
+  const hasExhibitLink = params.exhibit !== undefined;
+  const [gallery, linkedExhibit] = await Promise.allSettled([
+    getExhibitPage({
       page: initialPage,
       limit: EXHIBITS_PER_PAGE,
       search: initialSearch,
       sort: initialSort as "newest" | "oldest" | "az" | "za",
-    });
+    }),
+    hasExhibitLink ? getPublishedExhibit(getFirstValue(params.exhibit)) : null,
+  ]);
 
-    return (
-      <ExhibitsClient
-        initialData={initialData}
-        initialSearch={initialSearch}
-        initialSort={initialSort}
-      />
-    );
-  } catch (error) {
-    console.error("Failed to render exhibits page:", error);
-
-    const fallbackData: ExhibitPageData = {
-      exhibits: [],
-      pagination: {
-        page: initialPage,
-        limit: EXHIBITS_PER_PAGE,
-        total: 0,
-        totalPages: 1,
-        hasMore: false,
-      },
-    };
-
-    return (
-      <ExhibitsClient
-        initialData={fallbackData}
-        initialSearch={initialSearch}
-        initialSort={initialSort}
-        initialError
-      />
-    );
+  if (gallery.status === "rejected") {
+    console.error("Failed to render exhibits page:", gallery.reason);
   }
+  if (linkedExhibit.status === "rejected") {
+    console.error("Failed to load linked exhibit:", linkedExhibit.reason);
+  }
+
+  const fallbackData: ExhibitPageData = {
+    exhibits: [],
+    pagination: {
+      page: initialPage,
+      limit: EXHIBITS_PER_PAGE,
+      total: 0,
+      totalPages: 1,
+      hasMore: false,
+    },
+  };
+
+  return (
+    <ExhibitsClient
+      initialData={gallery.status === "fulfilled" ? gallery.value : fallbackData}
+      initialSearch={initialSearch}
+      initialSort={initialSort}
+      initialError={gallery.status === "rejected"}
+      linkedExhibit={
+        linkedExhibit.status === "fulfilled" ? linkedExhibit.value : null
+      }
+      exhibitLinkError={
+        linkedExhibit.status === "rejected"
+          ? "exhibits.error"
+          : hasExhibitLink && !linkedExhibit.value
+            ? "exhibits.linkUnavailable"
+            : undefined
+      }
+    />
+  );
 }

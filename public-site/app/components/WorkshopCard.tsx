@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState, useEffect } from "react";
 import type { Workshop } from "../../../shared/types";
 import { useLanguage } from "../../../shared/i18n/LanguageContext";
-import { supabaseImageLoader } from "../../lib/supabaseImageLoader";
+import { getSupabaseImageSrc } from "../../lib/supabaseImageSrc";
 
 interface WorkshopCardProps {
   workshop: Workshop;
@@ -71,8 +71,8 @@ export default function WorkshopCard({
         {workshop.image_url && (
           <div className="relative w-full overflow-hidden bg-slate-800/30">
             <Image
-              loader={supabaseImageLoader}
-              src={workshop.image_url}
+              src={getSupabaseImageSrc(workshop.image_url)}
+              unoptimized
               alt={`${title} banner`}
               width={1200}
               height={400}
@@ -80,7 +80,6 @@ export default function WorkshopCard({
               fetchPriority={priority ? "high" : "auto"}
               loading={priority ? "eager" : "lazy"}
               className="h-auto w-full object-cover"
-              sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
           </div>
@@ -182,8 +181,8 @@ export default function WorkshopCard({
             {workshop.image_url && (
               <div className="relative w-full bg-gray-100 flex items-center justify-center">
                 <Image
-                  loader={supabaseImageLoader}
-                  src={workshop.image_url}
+                  src={getSupabaseImageSrc(workshop.image_url)}
+                  unoptimized
                   alt={title}
                   width={1200}
                   height={400}

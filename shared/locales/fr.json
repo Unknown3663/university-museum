@@ -51,6 +51,7 @@
     "sortZA": "Z-A",
     "noResults": "Aucune exposition trouvée",
     "noResultsDescription": "Essayez d'ajuster votre recherche ou vos filtres",
+    "linkUnavailable": "Cette pièce est indisponible. Vous pouvez continuer à parcourir la collection ci-dessous.",
     "loading": "Chargement des expositions...",
     "error": "Échec du chargement des expositions. Veuillez réessayer.",
     "showing": "Affichage de {start}-{end} sur {total} expositions",

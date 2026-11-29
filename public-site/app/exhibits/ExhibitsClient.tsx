@@ -11,6 +11,7 @@ import {
 } from "react";
 import Navbar from "../components/Navbar";
 import ExhibitCard from "../components/ExhibitCard";
+import ExhibitDialog from "../components/ExhibitDialog";
 import SignatureLogo from "../components/SignatureLogo";
 import Footer from "../components/Footer";
 import CollectionSkeleton from "../components/CollectionSkeleton";
@@ -24,6 +25,8 @@ interface ExhibitsClientProps {
   initialSearch: string;
   initialSort: string;
   initialError?: boolean;
+  linkedExhibit: Exhibit | null;
+  exhibitLinkError?: "exhibits.linkUnavailable" | "exhibits.error";
 }
 
 interface CachedExhibitPage extends ExhibitPageData {
@@ -47,8 +50,12 @@ export default function ExhibitsClient({
   initialSearch,
   initialSort,
   initialError = false,
+  linkedExhibit,
+  exhibitLinkError,
 }: ExhibitsClientProps) {
   const { t } = useLanguage();
+  const [selectedExhibit, setSelectedExhibit] = useState(linkedExhibit);
+  const [showLinkError, setShowLinkError] = useState(Boolean(exhibitLinkError));
   const [exhibits, setExhibits] = useState<Exhibit[]>(initialData.exhibits);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(
@@ -194,6 +201,18 @@ export default function ExhibitsClient({
     });
   }, []);
 
+  function selectExhibit(exhibit: Exhibit | null) {
+    const url = new URL(window.location.href);
+    if (exhibit?.id) {
+      url.searchParams.set("exhibit", exhibit.id);
+    } else {
+      url.searchParams.delete("exhibit");
+    }
+    window.history.replaceState(null, "", url);
+    setSelectedExhibit(exhibit);
+    setShowLinkError(false);
+  }
+
   return (
     <main className="relative min-h-screen w-full flex flex-col">
       <SignatureLogo />
@@ -224,6 +243,15 @@ export default function ExhibitsClient({
               {t("exhibits.subtitle")}
             </p>
           </header>
+
+          {showLinkError && exhibitLinkError && (
+            <p
+              role="status"
+              className="mb-6 rounded-xl bg-white p-4 text-center text-gray-900"
+            >
+              {t(exhibitLinkError)}
+            </p>
+          )}
 
           <div className="mb-4 sm:mb-6">
             <div className="max-w-2xl mx-auto relative">
@@ -359,8 +387,8 @@ export default function ExhibitsClient({
                   <ExhibitCard
                     key={exhibit.id}
                     exhibit={exhibit}
-                    index={index}
                     priority={index === 0}
+                    onOpen={() => selectExhibit(exhibit)}
                   />
                 ))}
               </section>
@@ -438,6 +466,12 @@ export default function ExhibitsClient({
       </div>
 
       <Footer />
+      {selectedExhibit && (
+        <ExhibitDialog
+          exhibit={selectedExhibit}
+          onClose={() => selectExhibit(null)}
+        />
+      )}
     </main>
   );
 }

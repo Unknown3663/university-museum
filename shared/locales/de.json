@@ -51,6 +51,7 @@
     "sortZA": "Z–A",
     "noResults": "Keine Ausstellungen gefunden",
     "noResultsDescription": "Versuchen Sie, Ihre Suche oder Filter anzupassen",
+    "linkUnavailable": "Dieses Exponat ist nicht verfügbar. Sie können die Sammlung unten weiter durchsuchen.",
     "loading": "Ausstellungen werden geladen...",
     "error": "Fehler beim Laden der Ausstellungen. Bitte versuchen Sie es erneut.",
     "showing": "{count} {exhibitText} anzeigen",

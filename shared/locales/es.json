@@ -51,6 +51,7 @@
     "sortZA": "Z-A",
     "noResults": "No se encontraron exhibiciones",
     "noResultsDescription": "Intenta ajustar tu búsqueda o filtros",
+    "linkUnavailable": "Esta pieza no está disponible. Puedes seguir explorando la colección a continuación.",
     "loading": "Cargando exhibiciones...",
     "error": "Error al cargar las exhibiciones. Por favor, inténtalo de nuevo.",
     "showing": "Mostrando {start}-{end} de {total} exhibiciones",

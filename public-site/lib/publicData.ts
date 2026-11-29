@@ -12,6 +12,9 @@ import {
 
 type ExhibitSort = "newest" | "oldest" | "az" | "za";
 
+const EXHIBIT_COLUMNS =
+  "id,title,description,title_translations,description_translations,image_url,published,created_at";
+
 export interface ExhibitPageParams {
   limit?: number;
   page?: number;
@@ -47,10 +50,7 @@ async function queryExhibits({
 }: Required<ExhibitPageParams>): Promise<ExhibitPageData> {
   let query = supabase
     .from("exhibits")
-    .select(
-      "id,title,description,title_translations,description_translations,image_url,published,created_at",
-      { count: "exact" },
-    )
+    .select(EXHIBIT_COLUMNS, { count: "exact" })
     .eq("published", true);
 
   if (search) {
@@ -109,6 +109,29 @@ const getCachedDefaultExhibitPage = unstable_cache(
 
 export async function getPublishedWorkshops(): Promise<Workshop[]> {
   return getCachedPublishedWorkshops();
+}
+
+export async function getPublishedExhibit(id: string): Promise<Exhibit | null> {
+  if (!/^[a-z0-9_-]{1,128}$/i.test(id)) {
+    return null;
+  }
+
+  const { data, error } = await supabase
+    .from("exhibits")
+    .select(EXHIBIT_COLUMNS)
+    .eq("published", true)
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error?.code === "22P02") {
+    return null; // The ID does not match the database column's type.
+  }
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return data;
 }
 
 export async function getExhibitPage({

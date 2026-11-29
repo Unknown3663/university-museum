@@ -51,6 +51,7 @@
     "sortZA": "Z-A",
     "noResults": "Nessuna mostra trovata",
     "noResultsDescription": "Prova ad aggiustare la tua ricerca o i filtri",
+    "linkUnavailable": "Questo reperto non è disponibile. Puoi continuare a esplorare la collezione qui sotto.",
     "loading": "Caricamento mostre...",
     "error": "Errore nel caricamento delle mostre. Riprova.",
     "showing": "Mostrando {start}-{end} di {total} mostre",
