@@ -10,7 +10,7 @@ import teamBackground from "../../public/backgrounds/team-background.jpg";
 const FACULTY = [
   { name: "Prof. Samar Mustafa", role: "collegeDean" },
   { name: "Prof. Engy Elkilany", role: "collegeViceDean" },
-  { name: "Prof. Doaa Abd El Motall", role: "collegeViceDean" },
+  { name: "Prof. Doaa Abd El Motaal", role: "collegeViceDean" },
   { name: "Dr. Gehad Mohamed", role: "initiativeCoordinator" },
 ];
 
