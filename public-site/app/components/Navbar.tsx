@@ -15,7 +15,7 @@ const SearchBar = dynamic(() => import("./SearchBar"), {
 const SITE_CONFIG = {
   name: "Tourist Guidance Museum",
   description: "Explore history and heritage through time",
-  logo: "/logos/tgm-public.png",
+  logo: "/logos/fom-transparent.png",
 };
 
 export default function Navbar() {
@@ -51,7 +51,7 @@ export default function Navbar() {
             >
               <Image
                 src={SITE_CONFIG.logo}
-                alt={`${SITE_CONFIG.name} Logo`}
+                alt=""
                 width={36}
                 height={36}
                 className="object-contain transition-transform group-hover:scale-110 sm:w-10 sm:h-10"

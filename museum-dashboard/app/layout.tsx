@@ -12,9 +12,9 @@ export const metadata = {
   title: "Museum Dashboard - Admin Panel",
   description: "Manage museum exhibits and content",
   icons: {
-    icon: "/tgm-dashboard.jpg",
-    shortcut: "/tgm-dashboard.jpg",
-    apple: "/tgm-dashboard.jpg",
+    icon: "/fom-icon.jpg",
+    shortcut: "/fom-icon.jpg",
+    apple: "/fom-icon.jpg",
   },
 };
 

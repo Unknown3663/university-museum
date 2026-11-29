@@ -55,9 +55,9 @@ export const metadata: NextMetadata = {
     google: "LPSxqAm6YvkQpeSAKok-IKYLk5akbTIUsvvOa0d9qNk",
   },
   icons: {
-    icon: "/logos/tgm-public.png",
-    shortcut: "/logos/tgm-public.png",
-    apple: "/logos/tgm-public.png",
+    icon: "/logos/fom-signature.jpg",
+    shortcut: "/logos/fom-signature.jpg",
+    apple: "/logos/fom-signature.jpg",
   },
   openGraph: {
     title: "Tourist Guidance Museum (TGM) – Minia University",
@@ -96,7 +96,7 @@ const jsonLd = {
     "TGM – Faculty of Tourism and Hotels, Minia University",
   ],
   url: BASE_URL,
-  logo: `${BASE_URL}/logos/tgm-public.png`,
+  logo: `${BASE_URL}/logos/fom-signature.jpg`,
   image: `${BASE_URL}/backgrounds/college-background.jpg`,
   description:
     "The Tourist Guidance Museum at the Faculty of Tourism and Hotels, Minia University, houses replicas of archaeological artefacts with identification labels in Arabic and English, contributing to public heritage awareness.",
