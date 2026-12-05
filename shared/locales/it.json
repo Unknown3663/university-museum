@@ -6,7 +6,8 @@
     "error": "Errore",
     "comingSoon": "Prossimamente",
     "clickToView": "Clicca per visualizzare i dettagli",
-    "allRightsReserved": "Tutti i diritti riservati"
+    "allRightsReserved": "Tutti i diritti riservati",
+    "retry": "Riprova"
   },
   "nav": {
     "home": "Home",
@@ -14,35 +15,40 @@
     "workshops": "Workshop",
     "exhibits": "Mostre",
     "toggleSearch": "Attiva/disattiva ricerca",
-    "toggleMenu": "Attiva/disattiva menu"
+    "toggleMenu": "Attiva/disattiva menu",
+    "museumName": "Museo di guida turistica",
+    "primary": "Navigazione principale",
+    "language": "Lingua",
+    "skipToContent": "Vai al contenuto"
   },
   "home": {
     "hero": {
-      "title": "Benvenuti al Nostro Museo",
-      "subtitle": "Esplora la storia e il patrimonio attraverso il tempo",
-      "cta": "Chi Siamo"
+      "subtitle": "Un museo didattico universitario con repliche di reperti archeologici e laboratori sul patrimonio egiziano.",
+      "cta": "Esplora la collezione",
+      "photoAlt": "Studenti osservano un reperto esposto al Museo di guida turistica."
     },
     "about": {
-      "title": "Chi Siamo",
-      "paragraph1": "Questa piattaforma supporta l'iniziativa del team Amici del Museo, Facoltà di Turismo e Hotel, Università di Minia. Il lancio dell'iniziativa coincide con l'inaugurazione del Grande Museo Egizio, che è previsto aprire ufficialmente il 1° novembre.",
-      "paragraph2": "Questa Iniziativa chiamata \"È tuo: Proteggi la tua Identità\", per promuovere l'Identità Egiziana e sollecitare la preservazione del Patrimonio.",
-      "paragraph3": "Inoltre, la piattaforma fa luce sul museo educativo, che contiene molte repliche di manufatti archeologici, accompagnate da etichette di identificazione in arabo e inglese, contribuendo così alla consapevolezza pubblica del patrimonio."
+      "title": "Il museo",
+      "paragraph1": "Questo sito sostiene un’iniziativa degli Amici del Museo della Facoltà di Turismo e Ospitalità dell’Università di Minia. L’iniziativa è nata in occasione dell’apertura del Grande Museo Egizio.",
+      "paragraph2": "L’iniziativa «È tuo: proteggi la tua identità» celebra l’identità egiziana e invita a preservarne il patrimonio.",
+      "paragraph3": "Il museo didattico fa conoscere il patrimonio egiziano attraverso repliche di reperti archeologici accompagnate da didascalie in arabo e in inglese.",
+      "campusAlt": "Il cortile e gli edifici dell’Università di Minia"
     },
     "aims": {
       "title": "I Nostri Obiettivi",
-      "paragraph1": "Uno degli obiettivi della Vision 2030 dell'Egitto è \"arricchire la vita culturale e sportiva\", che include la preservazione del patrimonio materiale e immateriale dell'Egitto.",
-      "paragraph2": "Il piano di ricerca scientifica della facoltà è quello di incoraggiare la ricerca in applicazioni tecnologiche per preservare la cultura egiziana. Numerosi programmi digitali e tecnologici sono stati implementati in musei e siti archeologici, e antichi archivi storici sono stati documentati. Inoltre, il lancio quotidiano di innumerevoli piattaforme internazionali e locali per servire questo scopo. Quindi, il lancio della nostra iniziativa è necessario per contribuire a sostenere il nostro patrimonio e rafforzare la nostra identità.",
-      "mainGoals": "Gli obiettivi principali della nostra piattaforma sono riassunti come segue:",
-      "goal1": "Conduzione di workshop sulla consapevolezza del patrimonio e applicazioni artificiali per la preservazione del patrimonio.",
-      "goal2": "Formazione del team del museo, implementazione delle pratiche museali e loro diffusione a livello universitario per servire l'obiettivo primario dell'iniziativa.",
-      "goal3": "Aggiornamento del catalogo del museo educativo.",
-      "goal4": "Aggiornamento del database del museo.",
-      "goal5": "Pubblicazione di annunci sui campi della Museologia e del Patrimonio."
+      "paragraph1": "La Vision 2030 dell’Egitto mira ad arricchire la vita culturale e sportiva, anche attraverso la tutela del patrimonio materiale e immateriale del Paese.",
+      "paragraph2": "Il piano di ricerca della facoltà promuove l’uso delle tecnologie per tutelare la cultura egiziana. Gli strumenti digitali aiutano già musei, siti archeologici e archivi a documentare e divulgare il loro patrimonio. L’iniziativa porta questo lavoro nel museo didattico.",
+      "mainGoals": "I nostri obiettivi principali",
+      "goal1": "Organizzare laboratori sul patrimonio e sull’uso dell’intelligenza artificiale per la sua tutela.",
+      "goal2": "Formare il personale del museo e condividere le pratiche museali con tutta la facoltà.",
+      "goal3": "Migliorare il catalogo del museo didattico.",
+      "goal4": "Mantenere aggiornato il database del museo.",
+      "goal5": "Pubblicare annunci su museologia e patrimonio."
     }
   },
   "exhibits": {
     "title": "Mostre",
-    "subtitle": "Esplora la nostra collezione di manufatti storici",
+    "subtitle": "Esplora le riproduzioni archeologiche e gli oggetti del patrimonio egiziano della nostra collezione didattica.",
     "searchPlaceholder": "Cerca mostre...",
     "sortBy": "Ordina per",
     "sortNewest": "Più recenti prima",
@@ -50,27 +56,33 @@
     "sortAZ": "A-Z",
     "sortZA": "Z-A",
     "noResults": "Nessuna mostra trovata",
-    "noResultsDescription": "Prova ad aggiustare la tua ricerca o i filtri",
+    "noResultsDescription": "Prova con un altro termine di ricerca.",
     "linkUnavailable": "Questo reperto non è disponibile. Puoi continuare a esplorare la collezione qui sotto.",
     "loading": "Caricamento mostre...",
-    "error": "Errore nel caricamento delle mostre. Riprova.",
-    "showing": "Mostrando {start}-{end} di {total} mostre",
+    "error": "La collezione è temporaneamente indisponibile.",
+    "showing": "{start}–{end} di {total} reperti",
     "page": "Pagina {current} di {total}",
     "previous": "Precedente",
     "next": "Successivo",
     "firstPage": "Prima pagina",
     "lastPage": "Ultima pagina",
-    "filterAll": "Tutte le categorie"
+    "filterAll": "Tutte le categorie",
+    "matching": "per «{query}»",
+    "emptyDescription": "I reperti della collezione appariranno qui dopo la pubblicazione.",
+    "noImage": "Immagine non disponibile",
+    "pagination": "Pagine della collezione"
   },
   "workshops": {
     "title": "Workshop",
     "subtitle": "Workshop di consapevolezza del patrimonio e programmi educativi",
     "emptyTitle": "Prossimamente",
-    "emptyDescription": "Le informazioni sui workshop verranno aggiunte tramite la dashboard."
+    "emptyDescription": "Le date dei laboratori saranno pubblicate qui non appena verranno annunciate.",
+    "error": "Il programma dei laboratori è temporaneamente indisponibile.",
+    "loading": "Caricamento dei laboratori…"
   },
   "team": {
     "title": "Il Nostro Team",
-    "subtitle": "Incontra le persone dedicate dietro l'iniziativa del Museo di Orientamento Turistico",
+    "subtitle": "Scopri i docenti e gli studenti che animano l’iniziativa del Museo delle Guide Turistiche.",
     "faculty": "Facoltà e Leadership",
     "initiativeTeam": "Team dell'Iniziativa",
     "roles": {
@@ -83,7 +95,9 @@
     }
   },
   "footer": {
-    "copyright": "© {year} Friends Of Museum. Tutti i diritti riservati."
+    "copyright": "© {year} Friends Of Museum. Tutti i diritti riservati.",
+    "faculty": "Facoltà di turismo e ospitalità",
+    "university": "Università di Minia"
   },
   "dashboard": {
     "title": "Dashboard del Museo",
@@ -179,6 +193,13 @@
     "placeholder": "Cerca mostre, workshop...",
     "noResults": "Nessun risultato trovato per \"{query}\"",
     "exhibitsFound": "{count} mostra/e trovata/e",
-    "workshopsFound": "{count} workshop trovato/i"
+    "workshopsFound": "{count} workshop trovato/i",
+    "collection": "Cerca nella collezione",
+    "exhibitPlaceholder": "Cerca reperti…",
+    "minimum": "Inserisci almeno due caratteri per cercare.",
+    "searching": "Ricerca dei reperti…",
+    "error": "La ricerca non è disponibile. Riprova.",
+    "available": "Sono disponibili reperti corrispondenti.",
+    "viewAll": "Vedi tutti i risultati"
   }
 }

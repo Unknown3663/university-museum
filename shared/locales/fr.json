@@ -6,7 +6,8 @@
     "error": "Erreur",
     "comingSoon": "Prochainement",
     "clickToView": "Cliquez pour voir les détails",
-    "allRightsReserved": "Tous droits réservés"
+    "allRightsReserved": "Tous droits réservés",
+    "retry": "Réessayer"
   },
   "nav": {
     "home": "Accueil",
@@ -14,35 +15,40 @@
     "workshops": "Ateliers",
     "exhibits": "Expositions",
     "toggleSearch": "Basculer la recherche",
-    "toggleMenu": "Basculer le menu"
+    "toggleMenu": "Basculer le menu",
+    "museumName": "Musée de guidage touristique",
+    "primary": "Navigation principale",
+    "language": "Langue",
+    "skipToContent": "Aller au contenu"
   },
   "home": {
     "hero": {
-      "title": "Bienvenue à Notre Musée",
-      "subtitle": "Explorez l'histoire et le patrimoine à travers le temps",
-      "cta": "À Propos"
+      "subtitle": "Un musée universitaire à vocation pédagogique, avec des répliques archéologiques et des ateliers sur le patrimoine égyptien.",
+      "cta": "Explorer la collection",
+      "photoAlt": "Des étudiants observent une pièce exposée au Musée de guidage touristique."
     },
     "about": {
-      "title": "À Propos de Nous",
-      "paragraph1": "Cette plateforme soutient l'initiative de l'équipe des Amis du Musée, Faculté du Tourisme et de l'Hôtellerie, Université de Minia. Le lancement de l'initiative coïncide avec l'inauguration du Grand Musée Égyptien, qui devrait ouvrir officiellement le 1er novembre.",
-      "paragraph2": "Cette Initiative nommée \"C'est à vous : Protégez votre Identité\", pour favoriser l'Identité Égyptienne et encourager la préservation du Patrimoine.",
-      "paragraph3": "De plus, la plateforme met en lumière le musée éducatif, qui contient de nombreuses répliques d'artefacts archéologiques, accompagnées d'étiquettes d'identification en arabe et en anglais, contribuant ainsi à la sensibilisation du public au patrimoine."
+      "title": "À propos du musée",
+      "paragraph1": "Ce site soutient une initiative de l’équipe des Amis du Musée de la Faculté de tourisme et d’hôtellerie de l’Université de Minia. Elle a vu le jour à l’occasion de l’ouverture du Grand Musée égyptien.",
+      "paragraph2": "L’initiative « C’est à vous : protégez votre identité » célèbre l’identité égyptienne et encourage chacun à préserver son patrimoine.",
+      "paragraph3": "Le musée pédagogique fait découvrir le patrimoine égyptien à travers des répliques de pièces archéologiques accompagnées de cartels en arabe et en anglais.",
+      "campusAlt": "La cour et les bâtiments de l’Université de Minia"
     },
     "aims": {
       "title": "Nos Objectifs",
-      "paragraph1": "L'un des objectifs de la Vision 2030 de l'Égypte est \"d'enrichir la vie culturelle et sportive\", qui comprend la préservation du patrimoine matériel et immatériel de l'Égypte.",
-      "paragraph2": "Le plan de recherche scientifique de la faculté est d'encourager la recherche dans les applications technologiques pour préserver la culture égyptienne. De nombreux programmes numériques et technologiques ont été mis en œuvre dans les musées et les sites archéologiques, et d'anciennes archives historiques ont été documentées. De plus, le lancement quotidien d'innombrables plateformes internationales et locales pour servir cet objectif. Ainsi, le lancement de notre initiative est nécessaire pour contribuer à soutenir notre patrimoine et renforcer notre identité.",
-      "mainGoals": "Les principaux objectifs de notre plateforme sont résumés comme suit :",
-      "goal1": "Conduite d'ateliers sur la sensibilisation au patrimoine et les applications artificielles pour la préservation du patrimoine.",
-      "goal2": "Formation de l'équipe du musée, mise en œuvre des pratiques muséales et leur diffusion au niveau universitaire pour servir l'objectif principal de l'initiative.",
-      "goal3": "Mise à jour du catalogue du musée éducatif.",
-      "goal4": "Mise à jour de la base de données du musée.",
-      "goal5": "Publication d'annonces sur les domaines de la Muséologie et du Patrimoine."
+      "paragraph1": "La Vision 2030 de l’Égypte vise à enrichir la vie culturelle et sportive, notamment en préservant le patrimoine matériel et immatériel du pays.",
+      "paragraph2": "Le programme de recherche de la faculté encourage l’usage des technologies pour préserver la culture égyptienne. Les outils numériques aident déjà les musées, les sites archéologiques et les services d’archives à documenter et à faire connaître leur patrimoine. L’initiative prolonge ce travail au musée pédagogique.",
+      "mainGoals": "Nos principaux objectifs",
+      "goal1": "Organiser des ateliers de sensibilisation au patrimoine et sur l’usage de l’intelligence artificielle pour le préserver.",
+      "goal2": "Former l’équipe du musée et diffuser les pratiques muséales au sein de la faculté.",
+      "goal3": "Enrichir le catalogue du musée pédagogique.",
+      "goal4": "Tenir à jour la base de données du musée.",
+      "goal5": "Publier des annonces sur la muséologie et le patrimoine."
     }
   },
   "exhibits": {
     "title": "Expositions",
-    "subtitle": "Explorez notre collection d'artefacts historiques",
+    "subtitle": "Découvrez les répliques archéologiques et les objets du patrimoine égyptien de notre collection pédagogique.",
     "searchPlaceholder": "Rechercher des expositions...",
     "sortBy": "Trier par",
     "sortNewest": "Plus récents d'abord",
@@ -50,27 +56,33 @@
     "sortAZ": "A-Z",
     "sortZA": "Z-A",
     "noResults": "Aucune exposition trouvée",
-    "noResultsDescription": "Essayez d'ajuster votre recherche ou vos filtres",
+    "noResultsDescription": "Essayez un autre terme de recherche.",
     "linkUnavailable": "Cette pièce est indisponible. Vous pouvez continuer à parcourir la collection ci-dessous.",
     "loading": "Chargement des expositions...",
-    "error": "Échec du chargement des expositions. Veuillez réessayer.",
-    "showing": "Affichage de {start}-{end} sur {total} expositions",
+    "error": "La collection est temporairement indisponible.",
+    "showing": "{start}–{end} sur {total} pièces",
     "page": "Page {current} sur {total}",
     "previous": "Précédent",
     "next": "Suivant",
     "firstPage": "Première page",
     "lastPage": "Dernière page",
-    "filterAll": "Toutes les catégories"
+    "filterAll": "Toutes les catégories",
+    "matching": "pour « {query} »",
+    "emptyDescription": "Les pièces de la collection apparaîtront ici après leur publication.",
+    "noImage": "Image indisponible",
+    "pagination": "Pages de la collection"
   },
   "workshops": {
     "title": "Ateliers",
     "subtitle": "Ateliers de sensibilisation au patrimoine et programmes éducatifs",
     "emptyTitle": "Prochainement",
-    "emptyDescription": "Les informations sur l'atelier seront ajoutées via le tableau de bord."
+    "emptyDescription": "Les dates des ateliers s’afficheront ici dès leur annonce.",
+    "error": "Le programme des ateliers est temporairement indisponible.",
+    "loading": "Chargement des ateliers…"
   },
   "team": {
     "title": "Notre Équipe",
-    "subtitle": "Rencontrez les personnes dévouées derrière l'initiative du Musée d'Orientation Touristique",
+    "subtitle": "Découvrez les enseignants et les étudiants à l’origine de l’initiative du Musée du guidage touristique.",
     "faculty": "Faculté et Direction",
     "initiativeTeam": "Équipe de l'Initiative",
     "roles": {
@@ -83,7 +95,9 @@
     }
   },
   "footer": {
-    "copyright": "© {year} Friends Of Museum. Tous droits réservés."
+    "copyright": "© {year} Friends Of Museum. Tous droits réservés.",
+    "faculty": "Faculté de tourisme et d’hôtellerie",
+    "university": "Université de Minia"
   },
   "dashboard": {
     "title": "Tableau de Bord du Musée",
@@ -179,6 +193,13 @@
     "placeholder": "Rechercher des expositions, des ateliers...",
     "noResults": "Aucun résultat trouvé pour \"{query}\"",
     "exhibitsFound": "{count} exposition(s) trouvée(s)",
-    "workshopsFound": "{count} atelier(s) trouvé(s)"
+    "workshopsFound": "{count} atelier(s) trouvé(s)",
+    "collection": "Rechercher dans la collection",
+    "exhibitPlaceholder": "Rechercher des pièces…",
+    "minimum": "Saisissez au moins deux caractères pour lancer la recherche.",
+    "searching": "Recherche de pièces…",
+    "error": "La recherche est indisponible. Veuillez réessayer.",
+    "available": "Des pièces correspondent à la recherche.",
+    "viewAll": "Afficher tous les résultats"
   }
 }

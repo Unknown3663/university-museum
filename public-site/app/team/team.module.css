@@ -1,0 +1,177 @@
+.page {
+  background: var(--museum-surface);
+}
+
+.intro {
+  --veil-direction: to right;
+  position: relative;
+  isolation: isolate;
+  border-block-end: 3px solid var(--museum-brass);
+  background: var(--museum-forest);
+  color: var(--museum-surface);
+}
+
+.intro:dir(rtl) {
+  --veil-direction: to left;
+}
+
+.relief {
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: 62%;
+}
+
+.relief::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    var(--veil-direction),
+    var(--museum-forest) 4%,
+    rgb(22 51 47 / 83%) 40%,
+    rgb(22 51 47 / 45%) 100%
+  );
+  content: "";
+}
+
+.reliefImage {
+  object-fit: cover;
+  object-position: 50% 40%;
+  filter: saturate(0.75);
+}
+
+.introFrame {
+  padding-block: clamp(2.5rem, min(6.2vw, 13dvh), 6.25rem);
+}
+
+.intro h1,
+.group h2 {
+  font-family: var(--museum-serif);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.intro h1 {
+  max-inline-size: 18ch;
+  font-size: clamp(2.75rem, 7.2vw, 6.7rem);
+  text-wrap: balance;
+}
+
+.intro h1:lang(ar),
+.group h2:lang(ar) {
+  letter-spacing: normal;
+  line-height: 1.18;
+}
+
+.intro p {
+  max-inline-size: 42ch;
+  margin-block-start: 1rem;
+  color: var(--museum-surface);
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  line-height: 1.55;
+}
+
+.directory {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  align-items: start;
+  gap: clamp(2rem, 5.5vw, 5.5rem);
+  padding-block: clamp(3rem, 5.8vw, 5.6rem);
+}
+
+.group h2 {
+  margin-block-end: 1.15rem;
+  color: var(--museum-forest);
+  font-size: clamp(1.9rem, 3.3vw, 3.1rem);
+}
+
+.people {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--museum-line);
+  border-block-start: 2px solid var(--museum-accent);
+  border-radius: var(--museum-radius-lg);
+  background: color-mix(in srgb, var(--museum-surface), var(--museum-paper) 35%);
+  list-style: none;
+}
+
+.people li {
+  padding: 0.9rem clamp(0.85rem, 1.8vw, 1.5rem);
+  border-block-start: 1px solid var(--museum-line);
+  overflow-wrap: anywhere;
+}
+
+.people li:first-child {
+  border-block-start: 0;
+}
+
+.people bdi {
+  font-size: clamp(1rem, 1.45vw, 1.22rem);
+  font-weight: 670;
+}
+
+.people p {
+  margin-block-start: 0.19rem;
+  color: var(--museum-muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+@media (min-width: 28rem) {
+  .group:last-child .people {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .group:last-child li:nth-child(2) {
+    border-block-start: 0;
+  }
+
+  .group:last-child li:nth-child(even) {
+    border-inline-start: 1px solid var(--museum-line);
+  }
+}
+
+@media (max-width: 47.5rem) {
+  .relief {
+    inline-size: 100%;
+  }
+
+  .relief::after {
+    background: linear-gradient(
+      var(--veil-direction),
+      var(--museum-forest) 0%,
+      rgb(22 51 47 / 92%) 50%,
+      rgb(22 51 47 / 64%) 100%
+    );
+  }
+
+  .directory {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .introFrame {
+    animation: rise 520ms var(--museum-motion-ease) both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .group {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0.86;
+    translate: 0 0.6rem;
+  }
+}

@@ -1,0 +1,741 @@
+.page {
+  --collection-mat: color-mix(in srgb, var(--museum-surface), var(--museum-paper) 55%);
+  --collection-shadow: 0 1px 2px rgb(35 41 32 / .05), 0 3px 14px rgb(35 41 32 / .05);
+  --collection-shadow-raised: 0 3px 6px rgb(35 41 32 / .06), 0 12px 24px rgb(35 41 32 / .09);
+  background: var(--museum-paper);
+  color: var(--museum-ink);
+  padding-block-end: clamp(3.5rem, 8vw, 7.5rem);
+  font-family: var(--museum-sans);
+}
+
+.intro {
+  --relief-light: 90deg;
+  --relief-position: center 40%;
+  background:
+    linear-gradient(var(--relief-light), var(--museum-forest) 4%, rgb(22 51 47 / .88) 38%, rgb(22 51 47 / .27) 79%, rgb(22 51 47 / .1)),
+    var(--museum-forest) url('/backgrounds/hieroglyphics-background.jpg') var(--relief-position) / cover no-repeat;
+  color: var(--museum-surface);
+  border-end-start-radius: var(--museum-radius-lg);
+  border-end-end-radius: var(--museum-radius-lg);
+}
+
+.intro:dir(rtl),
+.workshopIntro {
+  --relief-light: 270deg;
+}
+
+.workshopIntro {
+  --relief-position: center 75%;
+  text-align: end;
+}
+
+.workshopIntro:dir(rtl) {
+  --relief-light: 90deg;
+}
+
+.introContent {
+  display: grid;
+  justify-items: start;
+  padding-block: clamp(2.5rem, 5.2vw, 4.75rem);
+}
+
+.workshopIntro .introContent {
+  justify-items: end;
+}
+
+.intro h1 {
+  font-family: var(--museum-serif);
+  font-size: clamp(2.85rem, 7vw, 6rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -.035em;
+  max-inline-size: 16ch;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.intro h1:dir(rtl) {
+  letter-spacing: normal;
+  line-height: 1.23;
+}
+
+.intro p {
+  max-inline-size: 44ch;
+  margin-block-start: .7rem;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+.content {
+  padding-block-start: clamp(1.25rem, 3.6vw, 3rem);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1.25rem;
+  padding: clamp(.65rem, 1.5vw, 1rem);
+  border-radius: var(--museum-radius-lg);
+  background: color-mix(in srgb, var(--museum-surface), var(--museum-paper) 28%);
+}
+
+.search {
+  position: relative;
+  display: flex;
+  flex: 1 1 18rem;
+  min-inline-size: 0;
+  max-inline-size: 34rem;
+  align-items: center;
+}
+
+.search svg {
+  position: absolute;
+  inset-inline-start: .95rem;
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  pointer-events: none;
+  color: var(--museum-accent);
+}
+
+.search input,
+.sort select {
+  min-block-size: 2.75rem;
+  border: 1px solid var(--museum-control-line);
+  border-radius: var(--museum-radius-md);
+  background: var(--museum-surface);
+  color: var(--museum-ink);
+  transition: border-color var(--museum-motion-fast) var(--museum-motion-ease),
+    background-color var(--museum-motion-fast) var(--museum-motion-ease);
+}
+
+.search input:hover,
+.sort select:hover {
+  border-color: var(--museum-accent);
+}
+
+.search input {
+  inline-size: 100%;
+  padding-inline: 2.6rem .85rem;
+}
+
+.search input::placeholder {
+  color: var(--museum-muted);
+}
+
+.sort {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-inline-size: 0;
+  gap: .45rem .75rem;
+  color: var(--museum-muted);
+}
+
+.sort select {
+  max-inline-size: 100%;
+  padding-inline: .7rem;
+}
+
+.results {
+  min-block-size: 1.5rem;
+  margin-block: 1rem 1.35rem;
+  color: var(--museum-muted);
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.notice {
+  border-inline-start: 2px solid var(--museum-accent);
+  border-radius: var(--museum-radius-sm);
+  margin-block-end: 1.25rem;
+  color: var(--museum-ink);
+  background: var(--museum-surface);
+  padding: .7rem .9rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: clamp(.9rem, 2.5vw, 2.1rem);
+}
+
+.card,
+.programRow {
+  position: relative;
+  min-inline-size: 0;
+  border-radius: var(--museum-radius-lg);
+  background: var(--museum-surface);
+  box-shadow: var(--collection-shadow);
+  transition: box-shadow var(--museum-motion-standard) var(--museum-motion-ease),
+    translate var(--museum-motion-standard) var(--museum-motion-ease);
+}
+
+.card {
+  padding: .5rem;
+}
+
+.artwork {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  border-radius: calc(var(--museum-radius-lg) - .5rem);
+  background: var(--collection-mat);
+  outline: 1px solid rgb(0 0 0 / .1);
+  outline-offset: -1px;
+  overflow: clip;
+  color: var(--museum-muted);
+  font-size: .875rem;
+  text-align: center;
+}
+
+.artwork p {
+  padding-inline: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.artwork img {
+  box-sizing: border-box;
+  padding: clamp(.4rem, 1.2vw, .8rem);
+  object-fit: contain;
+  transition: scale var(--museum-motion-standard) var(--museum-motion-ease);
+}
+
+.caption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .35rem .7rem;
+  padding: .85rem clamp(.5rem, 1.4vw, .85rem) .75rem;
+}
+
+.caption h2 {
+  grid-column: 1;
+}
+
+.caption > :is(p, small, div) {
+  grid-column: 1 / -1;
+}
+
+.caption h2,
+.programText h2 {
+  font: 500 clamp(1.35rem, 2.05vw, 1.95rem)/1.18 var(--museum-serif);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.caption p,
+.programText p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--museum-muted);
+  font-size: .9375rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.caption small {
+  color: var(--museum-accent);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.recordButton {
+  text-align: start;
+  transition: color var(--museum-motion-fast) var(--museum-motion-ease);
+}
+
+.recordButton::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--museum-radius-lg);
+  content: "";
+}
+
+:is(.card, .programRow) .recordButton:focus-visible {
+  outline: none;
+}
+
+.recordButton:focus-visible::after {
+  outline: 2px solid var(--museum-accent);
+  outline-offset: 3px;
+}
+
+.arrow {
+  --arrow-direction: 1;
+  inline-size: 2rem;
+  block-size: 2rem;
+  align-self: center;
+  padding: .4rem;
+  border-radius: 50%;
+  color: var(--museum-accent);
+  background: var(--collection-mat);
+  transition: translate var(--museum-motion-fast) var(--museum-motion-ease),
+    background-color var(--museum-motion-fast) var(--museum-motion-ease);
+}
+
+.arrow:dir(rtl) {
+  --arrow-direction: -1;
+  scale: -1 1;
+}
+
+.caption .arrow {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+}
+
+:is(.card, .programRow):has(.recordButton:focus-visible) {
+  box-shadow: var(--collection-shadow-raised);
+}
+
+.recordButton:focus-visible {
+  color: var(--museum-accent);
+}
+
+.pagination {
+  display: grid;
+  grid-template-areas: "previous numbers next";
+  grid-template-columns: auto minmax(0, auto) auto;
+  justify-content: center;
+  align-items: center;
+  gap: .45rem;
+  margin-block-start: clamp(1.75rem, 4vw, 3rem);
+}
+
+.pagination button,
+.action {
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  padding-inline: .7rem;
+  border: 1px solid var(--museum-control-line);
+  border-radius: var(--museum-radius-md);
+  color: var(--museum-ink);
+  overflow-wrap: anywhere;
+  transition: background-color var(--museum-motion-fast) var(--museum-motion-ease),
+    border-color var(--museum-motion-fast) var(--museum-motion-ease),
+    color var(--museum-motion-fast) var(--museum-motion-ease),
+    scale var(--museum-motion-fast) var(--museum-motion-ease);
+}
+
+.pagination > :first-child {
+  grid-area: previous;
+}
+
+.pagination > :last-child {
+  grid-area: next;
+}
+
+.pageNumbers {
+  grid-area: numbers;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: .45rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pageDirection {
+  display: none;
+}
+
+.pageDirection:dir(rtl) {
+  scale: -1 1;
+}
+
+.pageOption {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+}
+
+.pagination button:hover:not(:disabled),
+.action:hover:not(:disabled) {
+  border-color: var(--museum-accent);
+  background: var(--museum-surface);
+}
+
+.pagination button[aria-current],
+.pagination button[aria-current]:hover {
+  border-color: var(--museum-accent);
+  background: var(--museum-accent);
+  color: var(--museum-paper);
+}
+
+.pagination button:disabled,
+.action:disabled {
+  opacity: .58;
+}
+
+.pagination button:active:not(:disabled),
+.action:active:not(:disabled),
+.close:active {
+  scale: .96;
+}
+
+.search input:focus-visible,
+.sort select:focus-visible,
+.pagination button:focus-visible,
+.action:focus-visible,
+.close:focus-visible {
+  outline: 2px solid var(--museum-accent);
+  outline-offset: 3px;
+}
+
+.state {
+  border-radius: var(--museum-radius-lg);
+  padding: clamp(1.5rem, 5vw, 3.25rem);
+  background: var(--museum-surface);
+}
+
+.state h2 {
+  font: 500 clamp(1.65rem, 4vw, 2.7rem)/1.2 var(--museum-serif);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.state p {
+  margin-block-start: .45rem;
+  color: var(--museum-muted);
+  overflow-wrap: anywhere;
+}
+
+.state .action {
+  margin-block-start: 1.1rem;
+  background: var(--museum-paper);
+}
+
+.program {
+  display: grid;
+  gap: clamp(.65rem, 1.4vw, 1rem);
+}
+
+.programRow {
+  --program-date-width: clamp(5.5rem, 13vw, 9rem);
+  --program-day-size: clamp(2.15rem, 3.8vw, 3.15rem);
+  display: grid;
+  grid-template-columns: var(--program-date-width) minmax(0, 1fr) auto;
+  gap: clamp(.6rem, 2.4vw, 1.8rem);
+  align-items: center;
+  padding-block: clamp(1rem, 2.3vw, 1.75rem);
+  padding-inline: clamp(1rem, 2.6vw, 2rem);
+}
+
+.programRow:has(.banner) {
+  grid-template-columns: var(--program-date-width) minmax(0, 1fr) auto auto;
+}
+
+.programDate {
+  display: grid;
+  justify-items: start;
+  gap: .2rem;
+  color: var(--museum-accent);
+  line-height: 1.35;
+  font-size: .87rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.programDate strong {
+  font: 500 var(--program-day-size)/1 var(--museum-serif);
+}
+
+.programText {
+  grid-column: 2;
+}
+
+.programText p {
+  margin-block-start: .4rem;
+}
+
+.banner {
+  position: relative;
+  grid-column: 3;
+  grid-row: 1;
+  inline-size: clamp(7rem, 18vw, 15rem);
+  aspect-ratio: 2 / 1;
+  border-radius: var(--museum-radius-md);
+  overflow: clip;
+  background: var(--collection-mat);
+  outline: 1px solid rgb(0 0 0 / .1);
+  outline-offset: -1px;
+}
+
+.banner img {
+  object-fit: contain;
+  transition: scale var(--museum-motion-standard) var(--museum-motion-ease);
+}
+
+.programRow > .arrow {
+  grid-column: -2;
+  grid-row: 1;
+}
+
+.dialog {
+  --dialog-gutter: clamp(.75rem, 2.5vw, 1.65rem);
+  --dialog-padding: clamp(.7rem, 2vw, 1.4rem);
+  margin: auto;
+  inline-size: min(54rem, calc(100% - 2 * var(--dialog-gutter)));
+  max-inline-size: none;
+  max-block-size: calc(100dvh - 2 * var(--dialog-gutter));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+  border-radius: var(--museum-radius-lg);
+  color: var(--museum-ink);
+  background: var(--museum-surface);
+  box-shadow: 0 16px 64px rgb(17 22 18 / .24);
+  transition: opacity var(--museum-motion-standard) var(--museum-motion-ease),
+    translate var(--museum-motion-standard) var(--museum-motion-ease);
+}
+
+.dialog::backdrop {
+  background: rgb(24 27 23 / .63);
+  transition: opacity var(--museum-motion-standard) var(--museum-motion-ease);
+}
+
+.dialog[data-closing],
+.dialog[data-closing]::backdrop {
+  opacity: 0;
+  transition-duration: var(--museum-motion-fast);
+}
+
+.dialog[data-closing] {
+  translate: 0 .35rem;
+}
+
+@starting-style {
+  .dialog[open] {
+    opacity: 0;
+    translate: 0 .65rem;
+  }
+
+  .dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.dialogTop {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  padding: .4rem var(--dialog-padding);
+  background: var(--museum-surface);
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-radius: 50%;
+  color: var(--museum-ink);
+  transition: background-color var(--museum-motion-fast) var(--museum-motion-ease),
+    color var(--museum-motion-fast) var(--museum-motion-ease),
+    scale var(--museum-motion-fast) var(--museum-motion-ease);
+}
+
+.close:hover {
+  background: var(--museum-paper);
+  color: var(--museum-accent);
+}
+
+.close svg {
+  inline-size: 1.3rem;
+}
+
+.dialogImage {
+  margin-inline: var(--dialog-padding);
+  border-radius: var(--museum-radius-md);
+  overflow: clip;
+  background: color-mix(in srgb, var(--museum-surface), var(--museum-paper) 55%);
+  outline: 1px solid rgb(0 0 0 / .1);
+  outline-offset: -1px;
+}
+
+.dialogImage img {
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: 54dvh;
+  object-fit: contain;
+}
+
+.dialogCaption {
+  padding: 1rem var(--dialog-padding) clamp(1.2rem, 3.5vw, 2.2rem);
+}
+
+.dialogCaption h2 {
+  font: 500 clamp(1.8rem, 4.5vw, 3rem)/1.14 var(--museum-serif);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.dialogCaption p {
+  margin-block-start: .8rem;
+  color: var(--museum-muted);
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.dialogCaption small,
+.dialogCaption time {
+  display: block;
+  color: var(--museum-accent);
+}
+
+.dialogCaption time {
+  margin-block-start: .6rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.placeholder {
+  border-radius: var(--museum-radius-sm);
+  background: color-mix(in srgb, var(--museum-paper), var(--museum-line) 75%);
+  animation: collection-pulse 1.5s ease-in-out infinite alternate;
+}
+
+.artwork.placeholder {
+  border-radius: calc(var(--museum-radius-lg) - .5rem);
+}
+
+.controlPlaceholder,
+.banner.placeholder {
+  border-radius: var(--museum-radius-md);
+}
+
+.datePlaceholder {
+  inline-size: .9em;
+  block-size: 1em;
+  font-size: var(--program-day-size);
+}
+
+@keyframes collection-pulse {
+  to {
+    opacity: .5;
+  }
+}
+
+@media (max-width: 40rem) {
+  .intro {
+    background-image:
+      linear-gradient(to top, var(--museum-forest) 5%, rgb(22 51 47 / .9) 36%, rgb(22 51 47 / .52) 64%, rgb(22 51 47 / .11) 94%),
+      url('/backgrounds/hieroglyphics-background.jpg');
+    --relief-position: 16% center;
+  }
+
+  .workshopIntro {
+    --relief-position: 82% center;
+  }
+
+  .introContent {
+    padding-block: clamp(3.5rem, 16vw, 5rem) 1.9rem;
+  }
+
+  .search {
+    flex-basis: 100%;
+    max-inline-size: none;
+  }
+
+  .programRow,
+  .programRow:has(.banner) {
+    --program-day-size: 1.4rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+
+  .programDate {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .35rem;
+  }
+
+  .programText {
+    grid-column: 1;
+  }
+
+  .banner {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    inline-size: min(100%, 21rem);
+  }
+
+  .programRow > .arrow {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+  }
+}
+
+@media (max-width: 32rem) {
+  .pageDirection {
+    display: inline-block;
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+
+  .pageControlLabel {
+    display: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.card, .programRow):hover {
+    box-shadow: var(--collection-shadow-raised);
+    translate: 0 -.2rem;
+  }
+
+  :is(.card, .programRow):hover .recordButton {
+    color: var(--museum-accent);
+  }
+
+  :is(.card, .programRow):hover .arrow {
+    translate: calc(var(--arrow-direction) * .15rem) 0;
+    background: var(--museum-paper);
+  }
+
+  .card:hover .artwork img,
+  .programRow:hover .banner img {
+    scale: 1.025;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .placeholder {
+    animation: none;
+  }
+
+  .page *,
+  .dialog::backdrop,
+  .dialog[data-closing],
+  .dialog[data-closing]::backdrop {
+    transition-duration: 0s;
+  }
+
+  :is(.card, .programRow):hover,
+  :is(.card, .programRow):hover .arrow,
+  .dialog[data-closing] {
+    translate: none;
+  }
+
+  .card:hover .artwork img,
+  .programRow:hover .banner img,
+  .pagination button:active:not(:disabled),
+  .action:active:not(:disabled),
+  .close:active {
+    scale: none;
+  }
+}
