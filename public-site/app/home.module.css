@@ -1,0 +1,330 @@
+.hero {
+  --museum-focus: var(--museum-brass);
+  --veil-direction: to right;
+  display: grid;
+  min-block-size: calc(100vh - var(--museum-header-height));
+  min-block-size: calc(100dvh - var(--museum-header-height));
+  grid-template-columns: minmax(0, 1fr);
+  position: relative;
+  isolation: isolate;
+  background: var(--museum-forest);
+  color: var(--museum-surface);
+}
+
+.hero:dir(rtl) {
+  --veil-direction: to left;
+}
+
+.heroMedia {
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: 70%;
+  overflow: clip;
+}
+
+.heroMedia::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    var(--veil-direction),
+    var(--museum-forest) 0%,
+    rgb(22 51 47 / 91%) 15%,
+    rgb(22 51 47 / 38%) 48%,
+    rgb(22 51 47 / 8%) 85%
+  );
+  content: "";
+}
+
+.heroPhoto {
+  object-fit: cover;
+  object-position: 55% 50%;
+}
+
+.heroFrame {
+  display: flex;
+  align-items: center;
+  padding-block: clamp(1.05rem, 5dvh, 4.5rem);
+}
+
+.intro {
+  max-inline-size: min(59%, 46rem);
+}
+
+.label {
+  color: var(--museum-brass);
+  font-size: 0.76rem;
+  font-weight: 680;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.intro h1 {
+  max-inline-size: 11ch;
+  margin-block: 0.25em;
+  font-family: var(--museum-serif);
+  font-size: clamp(2.5rem, min(7.1vw, 15dvh), 7.2rem);
+  font-weight: 400;
+  line-height: 0.93;
+  letter-spacing: -0.052em;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.intro:lang(ar) h1,
+.label:lang(ar) {
+  letter-spacing: normal;
+}
+
+.intro:lang(ar) h1 {
+  font-size: clamp(2.5rem, min(6.5vw, 13dvh), 6rem);
+  line-height: 1.13;
+}
+
+.summary {
+  max-inline-size: 34ch;
+  color: var(--museum-surface);
+  font-size: clamp(1rem, 1.42vw, 1.2rem);
+  line-height: 1.58;
+}
+
+.primaryLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-block-size: 44px;
+  font-size: 0.93rem;
+  font-weight: 700;
+  text-decoration: none;
+  margin-block-start: clamp(0.8rem, 3dvh, 1.65rem);
+  padding: 0.7rem 1rem;
+  border-radius: var(--museum-radius-sm);
+  background: var(--museum-brass);
+  color: var(--museum-forest);
+  transition: background-color var(--museum-motion-fast) var(--museum-motion-ease);
+}
+
+.primaryLink:hover {
+  background: var(--museum-surface);
+}
+
+.arrow {
+  --arrow-travel: 0.22em;
+  display: inline-block;
+  flex: none;
+  font-size: 1.22em;
+  line-height: 1;
+}
+
+.arrow:dir(rtl) {
+  --arrow-travel: -0.22em;
+  transform: scaleX(-1);
+}
+
+.sectionFrame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+  align-items: start;
+  gap: clamp(2rem, 6.6vw, 6.5rem);
+  padding-block: clamp(2.7rem, 6.3vw, 6rem);
+}
+
+.story {
+  background: var(--museum-surface);
+}
+
+.sectionFrame h2 {
+  margin-block-end: 0.85rem;
+  font-family: var(--museum-serif);
+  font-size: clamp(2.45rem, 4.6vw, 4.55rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.sectionFrame h2:lang(ar) {
+  letter-spacing: normal;
+  line-height: 1.18;
+}
+
+.storyText p,
+.aimsText p {
+  max-inline-size: 61ch;
+  margin-block: 0.85rem;
+  color: var(--museum-muted);
+  line-height: 1.72;
+}
+
+.storyText p:last-child,
+.aimsText p:last-child {
+  margin-block-end: 0;
+}
+
+.campus {
+  margin: 0;
+  padding: clamp(0.6rem, 1.6vw, 1.25rem);
+  border: 1px solid var(--museum-line);
+  border-radius: var(--museum-radius-lg);
+}
+
+.campus img {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1.62;
+  border-radius: var(--museum-radius-md);
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+.campus figcaption {
+  padding-block-start: 0.7rem;
+  color: var(--museum-muted);
+  font-size: 0.85rem;
+}
+
+.aims {
+  background: var(--museum-paper);
+}
+
+.goals {
+  padding: clamp(1.35rem, 3vw, 2.4rem);
+  border-block-start: 3px solid var(--museum-accent);
+  border-radius: var(--museum-radius-lg);
+  background: var(--museum-surface);
+}
+
+.goals h3 {
+  margin-block-end: 0.75rem;
+  font-size: 1.08rem;
+  font-weight: 680;
+}
+
+.goals ol {
+  padding-inline-start: 1.35rem;
+  list-style: decimal;
+}
+
+.goals li {
+  padding-block: 0.6rem;
+  padding-inline-start: 0.35rem;
+  border-block-start: 1px solid var(--museum-line);
+  color: var(--museum-muted);
+  line-height: 1.55;
+}
+
+.goals li::marker {
+  color: var(--museum-accent);
+  font-weight: 680;
+}
+
+@media (max-width: 47.5rem) and (orientation: portrait), (max-aspect-ratio: 4/5) {
+  .hero {
+    grid-template-rows: minmax(min(30vw, 24dvh), 1fr) auto;
+  }
+
+  .heroMedia {
+    position: relative;
+    z-index: auto;
+    inset: auto;
+    inline-size: auto;
+  }
+
+  .heroMedia::after {
+    background: linear-gradient(
+      to bottom,
+      rgb(22 51 47 / 4%) 50%,
+      rgb(22 51 47 / 38%) 72%,
+      var(--museum-forest) 100%
+    );
+  }
+
+  .heroPhoto {
+    object-position: 28% 43%;
+  }
+
+  .heroFrame {
+    padding-block: 0.4rem clamp(1.3rem, 4dvh, 2.75rem);
+  }
+
+  .intro {
+    max-inline-size: 100%;
+  }
+
+  .intro h1,
+  .intro:lang(ar) h1 {
+    max-inline-size: 16ch;
+    font-size: clamp(2.5rem, 10.6vw, 5.2rem);
+    text-wrap: balance;
+  }
+}
+
+@media (max-height: 33rem) and (orientation: landscape) {
+  .heroFrame {
+    padding-block: clamp(0.65rem, 2.75dvh, 1.75rem);
+  }
+
+  .intro h1,
+  .intro:lang(ar) h1 {
+    max-inline-size: 16ch;
+    font-size: clamp(2.25rem, min(6.4vw, 12dvh), 4.4rem);
+  }
+
+  .summary {
+    max-inline-size: 38ch;
+    line-height: 1.42;
+  }
+
+  .primaryLink {
+    margin-block-start: 0.75rem;
+  }
+}
+
+@media (max-width: 47.5rem) {
+  .sectionFrame {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.65rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro {
+    animation: rise 520ms var(--museum-motion-ease) both;
+  }
+
+  .heroPhoto {
+    animation: settle 900ms var(--museum-motion-ease) both;
+  }
+
+  .arrow {
+    transition: translate var(--museum-motion-standard) var(--museum-motion-ease);
+  }
+
+  .primaryLink:is(:hover, :focus-visible) .arrow {
+    translate: var(--arrow-travel) 0;
+  }
+
+  @supports (animation-timeline: view()) {
+    .sectionFrame > *:not(:focus-within) {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0.86;
+    translate: 0 0.6rem;
+  }
+}
+
+@keyframes settle {
+  from {
+    scale: 1.025;
+  }
+}

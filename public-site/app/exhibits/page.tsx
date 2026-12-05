@@ -35,7 +35,7 @@ export default async function ExhibitsPage({
     : 1;
   const initialSort = ALLOWED_SORTS.has(rawSort) ? rawSort : "newest";
 
-  const hasExhibitLink = params.exhibit !== undefined;
+  const exhibitId = params.exhibit === undefined ? null : getFirstValue(params.exhibit);
   const [gallery, linkedExhibit] = await Promise.allSettled([
     getExhibitPage({
       page: initialPage,
@@ -43,7 +43,7 @@ export default async function ExhibitsPage({
       search: initialSearch,
       sort: initialSort as "newest" | "oldest" | "az" | "za",
     }),
-    hasExhibitLink ? getPublishedExhibit(getFirstValue(params.exhibit)) : null,
+    exhibitId !== null ? getPublishedExhibit(exhibitId) : null,
   ]);
 
   if (gallery.status === "rejected") {
@@ -66,6 +66,7 @@ export default async function ExhibitsPage({
 
   return (
     <ExhibitsClient
+      key={JSON.stringify([initialPage, initialSearch, initialSort, exhibitId])}
       initialData={gallery.status === "fulfilled" ? gallery.value : fallbackData}
       initialSearch={initialSearch}
       initialSort={initialSort}
@@ -76,7 +77,7 @@ export default async function ExhibitsPage({
       exhibitLinkError={
         linkedExhibit.status === "rejected"
           ? "exhibits.error"
-          : hasExhibitLink && !linkedExhibit.value
+          : exhibitId !== null && !linkedExhibit.value
             ? "exhibits.linkUnavailable"
             : undefined
       }

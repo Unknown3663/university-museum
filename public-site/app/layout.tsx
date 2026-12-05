@@ -4,6 +4,9 @@ import "./globals.css";
 import { Metadata as NextMetadata } from "next";
 import { LanguageProvider } from "../../shared/i18n/LanguageContext";
 import Script from "next/script";
+import Footer from "./components/Footer";
+import Navbar from "./components/Navbar";
+import PageTransition from "./components/PageTransition";
 
 const BASE_URL = "https://tgm-chi.vercel.app";
 const supabaseOrigin = process.env.NEXT_PUBLIC_SUPABASE_URL
@@ -133,9 +136,13 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="font-sans antialiased">
+      <body className="antialiased">
         <LanguageProvider>
-          {children}
+          <div className="museum-site">
+            <Navbar />
+            <PageTransition>{children}</PageTransition>
+            <Footer />
+          </div>
         </LanguageProvider>
         <SpeedInsights />
         <Analytics />
